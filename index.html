@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Chicken Invaders 2P</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #fff;
+        }
+
+        #game-root {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+        }
+
+        #too-small {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0a0a1a;
+            color: #fff;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            z-index: 9999;
+        }
+
+        #too-small h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            color: #ffaa00;
+            font-weight: 700;
+        }
+
+        #too-small p {
+            font-size: 18px;
+            color: #88aacc;
+            max-width: 480px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game-root"></div>
+    <div id="too-small">
+        <h1>Screen too small</h1>
+        <p>This 2-player game needs a bigger screen. Please use a desktop or tablet (min 768 × 500 px).</p>
+    </div>
+    <script>
+        // بررسی اولیه قبل از اولین رسم صفحه (جلوگیری از فلش)
+        if (window.innerWidth < 768 || window.innerHeight < 500) {
+            document.getElementById('too-small').style.display = 'flex';
+        }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
